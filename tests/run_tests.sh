@@ -34,6 +34,7 @@ copy_example() {   # without .venv (large); tests of the optional outputs point 
 grep_in() { grep -q "$1" "$2"; }
 
 # ---------------------------------------------------------------- kit consistency
+run layout_screen 0 python3 -I "$ROOT/tests/test_layout_screen.py"
 run kit_vendored_matches_canonical 0 diff -r -x __pycache__ -x MANIFEST.json "$SK/pcb-pipeline/kit" "$EX/pcbkit"
 vendored() { local js="$SK/pcb-pipeline/kit/vendor/kicanvas.js"; grep -q "$(sha256sum "$js" | cut -c1-64)" "$SK/pcb-pipeline/kit/vendor/README.md" && \
   grep -q "$(stat -c %s "$js") bytes" "$SK/pcb-pipeline/kit/vendor/README.md"; }

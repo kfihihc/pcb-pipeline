@@ -7,6 +7,8 @@
 - `setup_krt.sh [tag]`：克隆到 `~/.cache/pcb-pipeline/KiCadRoutingTools-<tag>`，下载预编译的 `grid_router` 动态库（Linux x86_64，不需要 Rust），用 uv 建 `.venv` 并安装 numpy、scipy、shapely（系统 Python）。
 - 工程里通过 `pcbkit/route.py` 调用，它会读 `layout/route.toml`。需要额外参数时写进 `extra_args`。
 
+布线前按 [关键路径检查](../../pcb-pipeline/references/layout-review.md)确定分支、长并行段、载流与回流约束。局部改线后也要对比全板，避免把问题转移到邻网。
+
 ## 常用参数
 
 | 参数 | 作用 | 备注 |
